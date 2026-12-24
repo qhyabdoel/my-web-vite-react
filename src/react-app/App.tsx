@@ -11,58 +11,58 @@ import { useHashRoute } from "./hooks/useHashRoute";
 import "./App.css";
 
 function getPageTitle(path: string): string {
-	const articleMatch = /^\/articles\/([^/]+)$/.exec(path);
-	if (articleMatch) {
-		const article = articles.find((item) => item.slug === articleMatch[1]);
-		return article ? `${article.title} — ${profile.name}` : `Not found — ${profile.name}`;
-	}
-	if (path === "/articles") return `Articles — ${profile.name}`;
-	if (path === "/projects") return `Projects — ${profile.name}`;
-	if (path === "/about") return `About — ${profile.name}`;
-	return `${profile.name} — ${profile.role}`;
+  const articleMatch = /^\/articles\/([^/]+)$/.exec(path);
+  if (articleMatch) {
+    const article = articles.find((item) => item.slug === articleMatch[1]);
+    return article ? `${article.title} — ${profile.name}` : `Not found — ${profile.name}`;
+  }
+  if (path === "/articles") return `Articles — ${profile.name}`;
+  if (path === "/projects") return `Projects — ${profile.name}`;
+  if (path === "/about") return `About — ${profile.name}`;
+  return `${profile.name} — ${profile.role}`;
 }
 
 function App() {
-	const path = useHashRoute();
+  const path = useHashRoute();
 
-	useEffect(() => {
-		document.title = getPageTitle(path);
-	}, [path]);
+  useEffect(() => {
+    document.title = getPageTitle(path);
+  }, [path]);
 
-	let page;
-	if (path === "/articles") {
-		page = <Articles />;
-	} else if (path.startsWith("/articles/")) {
-		page = <ArticleView slug={decodeURIComponent(path.slice("/articles/".length))} />;
-	} else if (path === "/projects") {
-		page = <Projects />;
-	} else if (path === "/about") {
-		page = <About />;
-	} else {
-		page = <Home />;
-	}
+  let page;
+  if (path === "/articles") {
+    page = <Articles />;
+  } else if (path.startsWith("/articles/")) {
+    page = <ArticleView slug={decodeURIComponent(path.slice("/articles/".length))} />;
+  } else if (path === "/projects") {
+    page = <Projects />;
+  } else if (path === "/about") {
+    page = <About />;
+  } else {
+    page = <Home />;
+  }
 
-	return (
-		<div className="site-shell">
-			<a
-				className="skip-link"
-				href="#main"
-				onClick={(event) => {
-					event.preventDefault();
-					const main = document.getElementById("main");
-					main?.focus();
-					main?.scrollIntoView();
-				}}
-			>
-				Skip to content
-			</a>
-			<Nav path={path} />
-			<main className="container main-content" id="main" tabIndex={-1}>
-				{page}
-			</main>
-			<Footer />
-		</div>
-	);
+  return (
+    <div className="site-shell">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById("main");
+          main?.focus();
+          main?.scrollIntoView();
+        }}
+      >
+        Skip to content
+      </a>
+      <Nav path={path} />
+      <main className="container main-content" id="main" tabIndex={-1}>
+        {page}
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
 export default App;
